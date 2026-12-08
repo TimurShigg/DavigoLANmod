@@ -7,7 +7,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>DavigoLANmod</AssemblyName>
     <RootNamespace>DavigoLANmod</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <DavigoDir Condition="'$(DavigoDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Davigo</DavigoDir>
   </PropertyGroup>
 

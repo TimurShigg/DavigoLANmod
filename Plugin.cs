@@ -22,7 +22,9 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "dev.codex.davigo.lanmod";
     public const string PluginName = "Davigo LAN mod";
-    public const string PluginVersion = "1.1.0";
+    public const string PluginVersion = "1.1.1";
+    internal const int NetworkPlayerCapacity = 16;
+    internal const int DefaultWarriorCap = 4;
 
     internal static ManualLogSource ModLog { get; private set; } = null!;
     internal static ConfigEntry<bool> Enabled { get; private set; } = null!;
@@ -316,7 +318,7 @@ internal static class NetworkRunnerInitializePatch
         {
             var bindAddress = NetAddress.Any(port);
             Il2CppRawInitializeArgs.SetAddress(args, 0x08, bindAddress);
-            Il2CppRawInitializeArgs.SetInt32(args, 0x48, 5);
+            Il2CppRawInitializeArgs.SetInt32(args, 0x48, Plugin.NetworkPlayerCapacity);
             Il2CppRawInitializeArgs.SetInt32(args, 0x50, (int)SimulationModes.Host);
 
             var address = LanState.HostAddress;
@@ -325,14 +327,14 @@ internal static class NetworkRunnerInitializePatch
                 Il2CppRawInitializeArgs.SetAddress(args, 0x28, NetAddress.CreateFromIpPort(address, port));
             }
 
-            Plugin.ModLog.LogInfo($"Initialize rewritten as direct LAN Host on 0.0.0.0:{port} (capacity 5).");
+            Plugin.ModLog.LogInfo($"Initialize rewritten as direct LAN Host on 0.0.0.0:{port} (capacity {Plugin.NetworkPlayerCapacity}).");
         }
         else
         {
             Il2CppRawInitializeArgs.SetAddress(args, 0x08, NetAddress.Any(0));
-            Il2CppRawInitializeArgs.SetInt32(args, 0x48, 5);
+            Il2CppRawInitializeArgs.SetInt32(args, 0x48, Plugin.NetworkPlayerCapacity);
             Il2CppRawInitializeArgs.SetInt32(args, 0x50, (int)SimulationModes.Client);
-            Plugin.ModLog.LogInfo("Initialize rewritten as direct LAN Client (capacity 5).");
+            Plugin.ModLog.LogInfo($"Initialize rewritten as direct LAN Client (capacity {Plugin.NetworkPlayerCapacity}).");
         }
 
         Plugin.ModLog.LogInfo($"Initialize args verified from native memory: modeHasValue={Il2CppRawInitializeArgs.HasValue(args, 0x50, 4)}, mode={Il2CppRawInitializeArgs.ReadInt32(args, 0x50)}, playerCountHasValue={Il2CppRawInitializeArgs.HasValue(args, 0x48, 4)}, playerCount={Il2CppRawInitializeArgs.ReadInt32(args, 0x48)}.");
@@ -684,7 +686,6 @@ internal static class RoomRequestRolesPatch
         if (LanState.Role == LanLaunchRole.Host)
         {
             __instance.IsAllowWarriorJoins = true;
-            __instance.WarriorCap = 4;
 
             // OpenLocalRoutine normally prepares split-screen roles and can add a
             // local Warrior to the VR host. A LAN host owns only the Giant; remote
@@ -718,8 +719,12 @@ internal static class RoomInitializedPatch
         if (LanState.Role == LanLaunchRole.Host && __instance.Room is not null)
         {
             __instance.Room.IsAllowWarriorJoins = true;
-            __instance.Room.WarriorCap = 4;
-            Plugin.ModLog.LogInfo("LAN room now accepts up to four Warrior joins.");
+            if (__instance.Room.WarriorCap < Plugin.DefaultWarriorCap)
+            {
+                __instance.Room.WarriorCap = Plugin.DefaultWarriorCap;
+            }
+
+            Plugin.ModLog.LogInfo($"LAN room accepts Warrior joins; current lobby cap is {__instance.Room.WarriorCap}.");
         }
 
         LanRoleAssignment.TryRequest(__instance.Runner, "room initialized", __instance);

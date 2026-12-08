@@ -5,7 +5,7 @@
 An unofficial BepInEx mod for **DAVIGO: VR vs. PC** that replaces the cloud gameplay session with a direct UDP connection.
 
 - the paid DAVIGO copy on the VR PC acts as the host and Giant;
-- up to four DAVIGO Knight Pass clients join as Warriors;
+- the number of DAVIGO Knight Pass clients follows the Warrior limit selected by the host in the lobby;
 - automatic host discovery on a physical local network;
 - remote play through Porthole using a single forwarded UDP port;
 - DAVIGO voice chat is intentionally not included.
@@ -15,10 +15,10 @@ An unofficial BepInEx mod for **DAVIGO: VR vs. PC** that replaces the cloud game
 
 ## Download and install
 
-Open the [private v1.1.0 release](https://github.com/TimurShigg/DavigoLANmod/releases/tag/v1.1.0) and download the appropriate archives:
+Open the [private v1.1.1 release](https://github.com/TimurShigg/DavigoLANmod/releases/tag/v1.1.1) and download the appropriate archives:
 
-- `Davigo-LAN-mod-VR-HostPack-v1.1.0.zip` — for the owner of the paid DAVIGO copy and VR headset;
-- `Davigo-LAN-mod-KnightPack-v1.1.0.zip` — for each Knight Pass player.
+- `Davigo-LAN-mod-VR-HostPack-v1.1.1.zip` — for the owner of the paid DAVIGO copy and VR headset;
+- `Davigo-LAN-mod-KnightPack-v1.1.1.zip` — for each Knight Pass player.
 
 Close the game, fully extract the archive, and run `1-Install-VR-Host.bat` or `1-Install-KnightPass.bat`. If Windows asks for network access for `Davigo.exe`, allow it on private networks. The first launch after installation may take about a minute.
 

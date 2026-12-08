@@ -5,7 +5,7 @@
 Неофициальный BepInEx-мод для **DAVIGO: VR vs. PC**, заменяющий облачную игровую сессию на прямое соединение по UDP.
 
 - платная DAVIGO на VR-ПК работает как хост и Giant;
-- до четырёх DAVIGO Knight Pass подключаются как Warriors;
+- число подключаемых DAVIGO Knight Pass соответствует выбранному хостом лимиту Warriors в лобби;
 - игра по обычной локальной сети с автоматическим обнаружением хоста;
 - игра через Porthole с пробросом одного UDP-порта;
 - голосовой чат намеренно не переносится.
@@ -15,10 +15,10 @@
 
 ## Скачать и установить
 
-Откройте [приватный релиз v1.1.0](https://github.com/TimurShigg/DavigoLANmod/releases/tag/v1.1.0) и скачайте нужные архивы:
+Откройте [приватный релиз v1.1.1](https://github.com/TimurShigg/DavigoLANmod/releases/tag/v1.1.1) и скачайте нужные архивы:
 
-- `Davigo-LAN-mod-VR-HostPack-v1.1.0.zip` — для владельца платной DAVIGO и VR-шлема;
-- `Davigo-LAN-mod-KnightPack-v1.1.0.zip` — для каждого игрока Knight Pass.
+- `Davigo-LAN-mod-VR-HostPack-v1.1.1.zip` — для владельца платной DAVIGO и VR-шлема;
+- `Davigo-LAN-mod-KnightPack-v1.1.1.zip` — для каждого игрока Knight Pass.
 
 Закройте игру, полностью распакуйте архив и запустите `1-Install-VR-Host.bat` либо `1-Install-KnightPass.bat`. Если Windows спросит о сетевом доступе для `Davigo.exe`, разрешите его в частных сетях. Первый запуск после установки может занять около минуты.
 
